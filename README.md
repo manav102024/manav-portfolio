@@ -16,4 +16,4 @@ Use Node.js 24 and Bash. Run `npm run build` followed by `npm test`. No dependen
 
 ## Privacy
 
-The email field is blank in this public copy. Set email in web/profile.js to enable Contact. Any address entered there is visible to visitors. The included PDF is a developer profile. No production database records or deployment credentials are included.
+The email field is blank in this public copy. Set email in web/profile.js to enable Contact. Any address entered there is visible to visitors. Set resume to a PDF filename or URL to show a download button. No production database records or deployment credentials are included.

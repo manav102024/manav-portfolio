@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer portfolio</title><meta name="description" content="Full stack web development, product demos and interactive motion studies.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="edition.css">
+<script src="profile.js"></script><script src="content.js"></script><script defer src="main.js"></script><script defer src="sculpture.js"></script><link rel="stylesheet" href="responsive.css"><script defer src="gsap.min.js"></script><script defer src="ScrollTrigger.min.js"></script><script defer src="lenis.min.js"></script><script defer src="upgrade.js"></script></head>
+<body><div id="loader" aria-hidden="true"><b>✳</b><span></span><progress max="4"></progress></div>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><b>✳</b><span data-text="name"></span></a>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="actions"><time></time><button id="consoleKey" aria-label="Open command menu" title="Commands (Ctrl or Cmd + K)">&gt;_</button><button id="motion" aria-label="Toggle animations"><i data-icon="motion"></i></button><button id="theme" aria-label="Toggle theme" title="Light or dark theme">☼</button><button id="menu" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button></div>
+</div><div id="progress"></div></header>
+<main>
+<section id="home"><div id="film">
+<div id="frames"></div><div class="shade"></div>
+<div id="dots"></div><div class="chapter"><span id="number"></span> / 04</div>
+<div class="title"><div class="eyebrow"></div><h1></h1><div class="subtitle"></div></div>
+<div class="edge"><span data-text="location"></span><a href="#about"><span class="mouse"></span>Scroll to explore</a><span id="percent"></span></div>
+</div></section>
+<div class="marquee" aria-hidden="true"></div>
+<section id="about" class="section wrap"><h2 class="reveal">Behind the <em>screen.</em></h2>
+<div class="columns"><img class="desk" src="desk.webp" alt="A warmly lit developer workspace">
+<div><div class="kicker" data-text="name"></div><p class="lead" data-text="intro"></p><p data-text="bio"></p><div class="buttons" id="links"></div><a id="resume" class="outline" download><i data-icon="download"></i><span>Download CV</span></a></div></div>
+<div id="stats"></div></section>
+<section class="section wrap" id="journey"><h2 class="reveal">My <em>journey.</em></h2><div id="path"></div></section><section id="services" class="section wrap"><h2 class="reveal">What I <em>build.</em></h2><div id="serviceList"></div></section>
+<section id="skills" class="section wrap"><h2 class="reveal">My <em>toolkit.</em></h2><div class="row"><span class="type">Drag the tools to rearrange</span><button id="shuffle">Shuffle</button><button id="tidy">Reset layout</button></div><div id="chips" aria-label="Move skills by dragging or using the arrow keys"></div></section>
+<section id="strengths" class="wrap section"><h2 class="reveal">In <em>practice.</em></h2><div class="columns"><div id="tools"></div><div id="inspect" aria-live="polite"></div></div></section>
+<section id="work" class="section wrap"><h2 class="reveal">Selected <em>work.</em></h2>
+<div id="filters"></div><div class="row"><div id="stack"></div><div class="controls"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div></div><div id="projects"></div></section>
+<section class="section wrap columns" id="forms"><div class="reveal"><div class="kicker">3D experiment</div><h2>Chrome <em>forms.</em></h2><p>Drag the surface to spin it. Choose a different shape using the dots below.</p></div>
+<div class="art"><div class="orbit"></div><canvas id="mesh" aria-label="Draggable chrome sculpture"></canvas><div class="picker"><button aria-label="Knot"></button><button aria-label="Ripple"></button><button aria-label="Bloom"></button></div></div></section>
+<section id="lab"><div class="wrap columns"><div class="reveal"><div class="kicker">Creative coding</div><h2>Motion <em>lab.</em></h2><p>Draw with a wave of particles. Move your pointer across the field or drag a finger through it, then tune the wave.</p>
+<label>Frequency <input id="freq" type="range" min="1" max="12" value="4"></label>
+<label>Amplitude <input id="amp" type="range" min="0" max="100" value="55"></label>
+<button class="outline" id="reset">Reset wave</button></div>
+<canvas id="wave" aria-label="Interactive sine wave particle field"></canvas></div></section>
+<section class="wrap section columns" id="process"><div class="heading reveal"><div class="kicker">Process</div><h2>Working <em>with me.</em></h2></div>
+<div class="steps">
+<details open><summary>Map the interaction</summary><p>I start with one task. For the rental app, that means choosing a camera, setting dates and checking the cost. Then I look for the places where a user might get stuck.</p></details>
+<details><summary>Design the states</summary><p>I sketch the small screen first and include empty results, missing dates and errors. The important action should stay easy to reach in each state.</p></details>
+<details><summary>Connect the data</summary><p>I split the screen into reusable components and decide what they need to share. In a shopping cart, each line item has a quantity and the total is calculated from those quantities.</p></details>
+<details><summary>Test the edges</summary><p>I try the flows with a keyboard and a phone. I check what happens if a search finds nothing, someone removes the last item or motion is turned off.</p></details>
+</div></section>
+<section id="contact" class="section wrap"><h2 class="reveal">Let's <em>talk.</em></h2><div class="columns"><div><p class="lead">Have a project in mind?</p><div id="address"></div><button id="copy">Copy email</button></div>
+<form id="brief"><div class="row"><label>Your name<input maxlength="254" required name="name" autocomplete="name"></label><label>Email<input maxlength="254" required name="email" type="email" autocomplete="email"></label></div><div class="row"><label>Budget (optional)<input maxlength="254" name="budget"></label><label>Timeline (optional)<input maxlength="254" name="timeline"></label></div><label>Project details<textarea maxlength="5000" rows="4" required name="details"></textarea></label><button class="primary">Open email draft</button><p id="hint" role="status"></p></form></div></section>
+</main>
+<footer class="wrap"><span>© <span data-text="name"></span></span><button class="template">Use template</button><a href="#home">Back to top</a></footer>
+<dialog data-lenis-prevent><button class="close" aria-label="Close">×</button><div id="content"></div></dialog><div id="cursor"></div>
+</body></html>

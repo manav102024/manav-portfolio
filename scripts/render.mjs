@@ -27,7 +27,7 @@ cpSync('web','public',{recursive:true})
 const head=(title,description,path,image,data)=>`<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${origin+path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mp.svg" type="image/svg+xml">
 <meta name="author" content="${esc(p.name)}">
 <meta property="og:type" content="${path==='/'?'profile':'article'}">
 <meta property="og:site_name" content="${esc(p.name)}">
@@ -43,7 +43,9 @@ const head=(title,description,path,image,data)=>`<title>${esc(title)}</title>
 const name=p.name+' | Full Stack Developer in Gujarat, India'
 const desc='Explore Manav Patel’s React, TypeScript and Node.js portfolio. Try a camera rental calculator, a searchable shopping cart and interactive 3D experiments.'
 const tags=arr=>'<div class="tags">'+arr.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'
-let html=read('web/index.html')
+const template=read('web/index.html')
+const logo=template.match(/<svg class="mp".*?<\/svg>/)[0]
+let html=template
  .replace(/<title>.*description.*?>/,head(name,desc,'/','keys.webp',{'@type':'ProfilePage',url:origin+'/',name,mainEntity:author})+'\n<link rel="preload" href="keys.webp" as="image" fetchpriority="high">')
  .replaceAll(/data-text="(\w+)">/g,(_,k)=>'data-text="'+k+'">'+esc(p[k]))
  .replace('<h1></h1>','<h1>Manav <em>Patel</em></h1>')
@@ -59,7 +61,8 @@ let html=read('web/index.html')
  <noscript><style>#loader,#motion,#consoleKey,#theme,#menu,#dots,.chapter,.controls,#shuffle,#tidy,#forms,#lab,#strengths,.template,#resume,.mouse{display:none}#home{height:100svh}nav{display:flex;position:static;padding:0;width:auto;background:none}.bar{height:auto;min-height:64px;flex-wrap:wrap}</style></noscript></head>`)
 if(!p.email)html=html.replace('<a href="#contact">Contact</a>','').replace(/<section id="contact"[\s\S]*?<\/section>/,'<div id="contact" hidden></div>')
 write('index.html',html)
-write('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#101010"/><path stroke="#ff632b" stroke-width="6" d="M32 6v52M6 32h52M14 14l36 36M14 50l36-36"/></svg>')
+write('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" color="#ff632b"><rect width="72" height="72" rx="14" fill="#101010"/>'+logo.replace('<svg ','<svg x="4" y="16" width="64" height="40" ')+'</svg>')
+write("mp.svg",read("public/favicon.svg"))
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n')
 const paths=['/',...cases.map(c=>c.path)]
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(path=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>')
@@ -69,7 +72,7 @@ for(const c of cases){
  write(c.path.slice(1)+'index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  ${head(c.title+' | '+p.name,c.summary,c.path,c.image,{'@type':'Article',headline:c.title,description:c.summary,url:origin+c.path,author,image:origin+'/'+c.image})}
  <link rel="stylesheet" href="/notes.css"><script defer src="/demos.js"></script><script defer src="/notes.js"></script></head>
- <body><header><a href="/"><span>✳</span> ${esc(p.name)}</a><a href="/#work">All projects</a></header>
+ <body><header><a href="/"><span style="display:inline-flex;width:40px">${logo}</span> ${esc(p.name)}</a><a href="/#work">All projects</a></header>
  <main><article><div class="intro"><div><small>Project notes</small><h1>${esc(c.title)}</h1><p>${esc(c.description)}</p><small>${esc(c.stack.join(' · '))}</small></div><img width="1152" height="768" src="/${c.image}" alt="${esc(c.alt)}"></div>
  <div class="body"><div><h2>The problem</h2><p>${esc(c.problem)}</p>${c.steps.map(([h,t])=>'<h2>'+esc(h)+'</h2><p>'+esc(t)+'</p>').join('')}</div>
  <aside><small>Interactive example</small><h2>${c.demo==='cart'?'Try the cart':'Calculate a rental'}</h2><p>This JavaScript demo uses sample prices. No orders or bookings are placed.</p><div id="demo" data-example="${c.demo}"><noscript>Enable JavaScript to try the example.</noscript></div></aside></div>

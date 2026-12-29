@@ -3,7 +3,7 @@ html.lenis{scroll-behavior:auto}
 html[data-face=sans]{--serif:Arial,sans-serif}
 html[data-face=mono]{--serif:monospace}
 #loader{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;background:#0b0b0b;color:white;transition:opacity .35s;pointer-events:none;animation:hideLoader .4s 2s forwards}
-#loader b{font-size:58px;animation:rotate 2s linear infinite;color:var(--accent)}
+#loader .mp{display:block;width:104px;color:var(--accent)}
 #loader span{font:italic 55px Georgia;letter-spacing:-.06em}
 #loader progress{width:110px;height:4px;accent-color:var(--accent);margin:20px}
 #loader.finished{opacity:0;visibility:hidden}
@@ -65,7 +65,7 @@ h2,h3,p,#contact a,.brand,.tile,.lead{overflow-wrap:anywhere}
 @media(max-width:600px){
  #projects .tile{width:90%}
  .brand{font-size:.74rem;letter-spacing:.01em;gap:5px}
- .brand b{font-size:1.6rem}
+ .bar .brand .mp{width:34px}
  .actions{gap:1px;flex-wrap:nowrap}
  #home{height:320vh;height:320svh}
  .chapter{right:2%}#dots{left:0}#dots button{height:40px}
@@ -91,7 +91,7 @@ h2,h3,p,#contact a,.brand,.tile,.lead{overflow-wrap:anywhere}
  footer{flex-wrap:wrap;gap:15px}
  .bar .brand{max-width:46%}
 }
-@media(max-width:360px){.brand b{display:none}.bar .brand{font-size:.7rem}#theme,#menu,#consoleKey,#motion{min-width:32px;width:32px}.actions{gap:0}.edge{letter-spacing:0}.edge a{width:110px;text-align:center}}
+@media(max-width:360px){.bar .brand .mp{width:30px}.bar .brand{font-size:.7rem}#theme,#menu,#consoleKey,#motion{min-width:32px;width:32px}.actions{gap:0}.edge{letter-spacing:0}.edge a{width:110px;text-align:center}}
 @media(max-height:520px) and (orientation:landscape){
  .bar{height:52px}nav.open{top:52px}
  #film .title h1{font-size:18vh;margin:7px 0}

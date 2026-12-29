@@ -10,7 +10,8 @@ header.over{background:linear-gradient(#060504ae,transparent);backdrop-filter:no
 nav{color:inherit}
 .bar,nav,.brand,.eyebrow,.subtitle,.edge,.chapter,#stats span,small{font:500 .82rem/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
 .brand{gap:10px;font-weight:bold}
-.brand b{color:var(--accent);font:2.15rem/1 Arial;animation:rotate 16s linear infinite}
+.bar .brand .mp{color:var(--accent);width:44px;height:auto;flex:none;transition:transform .25s}
+.brand:hover .mp{transform:translateY(-2px)}
 #theme,#menu{width:32px;font:26px/1 Arial}
 #motion svg{color:inherit}
 main{overflow:clip}

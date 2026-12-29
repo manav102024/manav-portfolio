@@ -1,7 +1,7 @@
 const lowPower=(navigator.hardwareConcurrency||8)<=4||navigator.connection?.saveData
 const fine=matchMedia('(hover:hover) and (pointer:fine)')
 const loader=$('#loader')
-loader.querySelector('span').textContent=p.name.split(' ').map(x=>x[0]).join('')
+if(!loader.querySelector('.mp'))loader.querySelector('span').textContent=p.name.split(' ').map(x=>x[0]).join('')
 let loaded=0
 function ready(){loader.classList.add('finished')}
 if(!moving)ready()

@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--orange:#ff6737;--line:#373734}
+body{margin:0 auto;width:min(90%,1220px);background:#0d0d0d;color:#faf6ef;font:1.08rem/1.65 Arial,sans-serif}
+header,footer{padding:26px 0;border-bottom:1px solid var(--line);font: .9rem monospace}
+header,.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:14px}
+footer{margin:72px 0 24px;border-top:1px solid var(--line);border-bottom:none;line-height:1.7}
+header span,small,a:hover,footer a{color:var(--orange)}
+header span{font-size:1.6rem;vertical-align:middle}
+a{color:inherit;text-decoration:none}
+.intro,.body{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:7%;padding:7vw 0}
+.intro{border-bottom:1px solid var(--line)}
+small{font:.85rem/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font:400 clamp(2.8rem,5.7vw,5.6rem)/1.02 Georgia,serif;letter-spacing:-.055em;margin:22px 0;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(2rem,3.3vw,3.1rem);margin:48px 0 14px}
+h2:first-child{margin-top:0}p{color:#c1bfb9}
+img{width:100%;height:auto;border-radius:12px}
+.body{align-items:start;padding-bottom:0}
+aside{padding:clamp(18px,3vw,40px);background:#191919;border:1px solid var(--line);border-radius:16px;position:sticky;top:24px}
+aside h2{margin-top:16px}aside p,label{font-size:1rem}
+label{display:block;flex:1;min-width:0}
+input,select,button{display:block;width:100%;padding:10px;background:#101010;border:1px solid #555;border-radius:7px;font:1rem Arial;margin:7px 0 14px;color:inherit;min-height:44px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+strong{color:var(--orange)}
+.step{width:44px;cursor:pointer;margin:0}
+.step:hover{border-color:var(--orange)}.step:disabled{opacity:.4}
+.row{margin:12px 0;flex-wrap:wrap}
+@media(max-width:960px){.body,.intro{grid-template-columns:1fr;gap:30px;padding-top:48px}.intro{padding-bottom:40px}aside{position:static;grid-row:1}img{max-height:400px;object-fit:cover}}
+@media(max-width:540px){.row label{flex-basis:100%}.buttons{gap:7px}.row{gap:6px}header{font-size:.8rem}}

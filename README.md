@@ -20,4 +20,4 @@ The email field is blank in this public copy. Set email in web/profile.js to ena
 
 ## Vercel
 
-Import the repository root on Vercel and use the settings in vercel.json. The build checks assets and publishes web/ directly. No server credentials are required. The public copy hides the contact form when email is blank. The Cloudflare D1 worker is separate and does not run on this static deployment.
+Import the repository root on Vercel and use the settings in vercel.json. The build checks assets and renders public/ with HTML for the homepage and project notes, canonical links, JSON-LD, robots.txt and sitemap.xml. Run `node scripts/render.mjs` to regenerate. Update the origin in scripts/render.mjs if you change domains. No server credentials are required. The public copy hides the contact form when email is blank. The Cloudflare D1 worker is separate and does not run on this static deployment.

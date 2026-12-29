@@ -3,7 +3,7 @@ const icons={grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",layers
 all('[data-icon]').forEach(el=>el.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[el.dataset.icon]+'"/></svg>')
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(url,label)=>url?'<a class="outline" href="'+esc(url)+'">'+label+'</a>':''
-document.title=p.name+' — '+p.role
+if(!$('link[rel=canonical]'))document.title=p.name+' — '+p.role
 root.style.setProperty('--h',p.accentHue)
 all('[data-text]').forEach(e=>e.textContent=p[e.dataset.text])
 if(p.resume) $('#resume').href=p.resume
@@ -18,35 +18,10 @@ function show(html){
 }
 $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
-const money=n=>'₹'+n.toLocaleString('en-IN')
 function demo(project){
  show('<div class="kicker">'+(project.demo?'Interactive demo':'Project')+'</div><h2>'+esc(project.title)+'</h2><p>'+esc(project.description)+'</p><div id="demo"></div><div class="buttons">'+link(project.live,'Live site')+link(project.source,'Source code')+'</div>')
  if(project.problem) $("#demo").insertAdjacentHTML("beforebegin","<strong>Challenge</strong><p>"+esc(project.problem)+"</p><strong>Approach</strong><p>"+esc(project.solution)+"</p><hr>")
- let area=$('#demo')
- if(project.demo==='rental'){
- area.innerHTML='<label>Equipment<select><option value="1500">Mirrorless camera · ₹1,500/day</option><option value="800">Portrait lens · ₹800/day</option><option value="500">Tripod · ₹500/day</option></select></label><div class="row"><label>Pickup<input type="date"></label><label>Return<input type="date"></label></div><hr><strong aria-live="polite"></strong>'
- const [start,end]=area.querySelectorAll('input')
- let d=new Date()
- d.setMinutes(d.getMinutes()-d.getTimezoneOffset())
- start.value=start.min=d.toISOString().slice(0,10)
- end.value=new Date(+d+86400000).toISOString().slice(0,10)
- area.oninput=()=>{
- let days=(end.valueAsNumber-start.valueAsNumber)/86400000
- area.querySelector('strong').textContent=days>0&&start.validity.valid?days+' day'+(days===1?'':'s')+' · '+money(days*area.querySelector('select').value):'Choose a valid pickup and a later return date.'
- }
- area.oninput()
- }
- if(project.demo==='cart'){
- const items=[['Headphones',2999,0],['Keyboard',1699,0],['Mouse',899,0]]
- area.innerHTML='<label>Search products<input type="search" placeholder="Try headphones"></label><div id="items"></div><hr><strong aria-live="polite"></strong>'
- function render(){
- $('#items').innerHTML=items.map(([name,price,count],i)=>name.toLowerCase().includes($('#demo input').value.trim().toLowerCase())?'<div class="row"><span>'+name+' · '+money(price)+'</span><div class="buttons"><button class="step" aria-label="Remove '+name+'" data-id="'+i+'" '+(!count?'disabled':'')+'>−</button>'+count+'<button class="step" aria-label="Add '+name+'" data-id="'+i+'">+</button></div></div>':'').join('')||'No matching products'
- $('#demo strong').textContent='Cart · '+items.reduce((n,x)=>n+x[2],0)+' items · '+money(items.reduce((n,x)=>n+x[1]*x[2],0))
- }
- area.oninput=render
- area.onclick=e=>{if(e.target.matches('.step')){items[e.target.dataset.id][2]+=e.target.textContent==='+'?1:-1;render()}}
- render()
- }
+ mountDemo(project)
 }
 all('.template').forEach(b=>b.onclick=()=>{
  show('<div class="kicker">Portfolio template</div><h2>Make it yours</h2><p>Download the source, unzip it and edit profile.js. Open index.html to preview your site. You can also generate a replacement profile.js below.</p><a class="primary" href="Portfolio.zip" download>Download template</a><hr><form>'+['name','role','email','github','linkedin','resume'].map(k=>'<label>'+({name:'Full name',role:'Role',email:'Contact email',github:'GitHub URL',linkedin:'LinkedIn URL',resume:'Résumé URL or filename'})[k]+'<input name="'+k+'" type="'+(k==='email'?'email':['github','linkedin'].includes(k)?'url':'text')+'" '+(['name','role'].includes(k)?'required':'')+' value="'+esc(k==='email'?'':p[k])+'"></label>').join('')+'<label>Accent color<input type="range" min="0" max="359" name="accentHue" value="'+p.accentHue+'"></label><button class="outline">Save profile.js</button></form>')
@@ -83,7 +58,7 @@ let current=-1
 const first=p.name.trim().split(' ')
 chapters[0][0]=first.shift();chapters[0][1]=first.join(' ')
 chapters.forEach(([name,word,desc,img],i)=>{
- $('#frames').insertAdjacentHTML('beforeend','<img src="'+esc(img)+'" alt="">')
+ if(i||!$('#frames img'))$('#frames').insertAdjacentHTML('beforeend','<img src="'+esc(img)+'" alt="">')
  const dot=document.createElement('button')
  dot.setAttribute('aria-label','Scene '+(i+1)+' '+name+' '+word)
  dot.onclick=()=>window.scrollTo(0,i*($('#home').offsetHeight-$('#film').offsetHeight)/3)
@@ -134,7 +109,7 @@ new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&moving){
  function count(now){let t=clamp((now-start)/900);all('#stats strong').forEach((s,i)=>s.textContent=num(Math.round(metrics[i][0]*t)));if(t<1)requestAnimationFrame(count)}
  requestAnimationFrame(count)
 }}).observe($('#stats'))
-services.forEach(([name,desc,stack])=>{
+if(!$('#serviceList details'))services.forEach(([name,desc,stack])=>{
  $('#serviceList').insertAdjacentHTML('beforeend','<details><summary><span>'+esc(name)+'</span><p>'+esc(desc)+'</p></summary>'+tags(stack)+'</details>')
 })
 const chips=$('#chips')
@@ -223,7 +198,7 @@ addEventListener('load',thumbnails)
 listWork()
 if(!p.email){
  $('#contact').hidden=true
- $('nav a[href="#contact"]').remove()
+ $('nav a[href="#contact"]')?.remove()
 }else{
  $('#address').innerHTML=link('mailto:'+p.email,esc(p.email))
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(p.email);$('#copy').textContent='Copied'}catch{window.prompt('Copy email',p.email)}}

@@ -2,10 +2,10 @@
 window.profile = {
  name: "Manav Patel",
  role: "Full Stack Developer",
- intro: "I build web apps with React and Node.js. I also make things move.",
+ intro: "I’m a full stack developer in Gujarat, India. I build web apps with React, TypeScript and Node.js.",
  bio: "I like the moment when an interface responds exactly as you expect. Change a date and the price updates. Add a product and the cart stays in view.",
  location: "Gujarat, India", timezone: "Asia/Kolkata",
- email: "", github: "", linkedin: "", resume: "",
+ email: "", github: "https://github.com/manav102024", linkedin: "", resume: "",
  accentHue: 14,
  skills: {
    Frontend: ["React","TypeScript","JavaScript","Tailwind CSS","Redux Toolkit"],
